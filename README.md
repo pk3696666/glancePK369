@@ -1,65 +1,155 @@
 <p align="center"><img src="docs/logo.png"></p>
-<h1 align="center">Glance</h1>
+<h1 align="center">Glance (繁體中文版)</h1>
 <p align="center">
-  <a href="#installation">Install</a> •
-  <a href="docs/configuration.md#configuring-glance">Configuration</a> •
+  <a href="#installation">安裝</a> •
+  <a href="docs/configuration.md#configuring-glance">配置</a> •
   <a href="https://discord.com/invite/7KQ7Xa9kJd">Discord</a> •
-  <a href="https://github.com/sponsors/glanceapp">Sponsor</a>
+  <a href="https://github.com/sponsors/glanceapp">贊助</a>
 </p>
 <p align="center">
-  <a href="https://github.com/glanceapp/community-widgets">Community widgets</a> •
-  <a href="docs/preconfigured-pages.md">Preconfigured pages</a> •
-  <a href="docs/themes.md">Themes</a>
+  <a href="https://github.com/glanceapp/community-widgets">社群小組件</a> •
+  <a href="docs/preconfigured-pages.md">預配置頁面</a> •
+  <a href="docs/themes.md">主題</a>
 </p>
 
-<p align="center">A lightweight, highly customizable dashboard that displays<br> your feeds in a beautiful, streamlined interface</p>
+<p align="center">一個輕量級、高度可客製化的儀表板，<br>在美觀、流暢的介面中顯示您的各種訂閱源</p>
 
 ![](docs/images/readme-main-image.png)
 
-## Features
-### Various widgets
-* RSS feeds
-* Subreddit posts
-* Hacker News posts
-* Weather forecasts
-* YouTube channel uploads
-* Twitch channels
-* Market prices
-* Docker containers status
-* Server stats
-* Custom widgets
-* [and many more...](docs/configuration.md#configuring-glance)
+---
 
-### Fast and lightweight
-* Low memory usage
-* Few dependencies
-* Minimal vanilla JS
-* Single <20mb binary available for multiple OSs & architectures and just as small Docker container
-* Uncached pages usually load within ~1s (depending on internet speed and number of widgets)
+## 🚀 PK369 專屬開發者指南 (快速開始)
 
-### Tons of customizability
-* Different layouts
-* As many pages/tabs as you need
-* Numerous configuration options for each widget
-* Multiple styles for some widgets
-* Custom CSS
+為了解決開發環境配置與安全問題，本專案已配置 **Docker 沙盒測試環境**。
 
-### Optimized for mobile devices
-Because you'll want to take it with you on the go.
+### 前置需求：安裝 Docker Desktop
+
+本專案使用 Docker 容器作為隔離的執行環境。開始之前，必須先安裝並啟動 **Docker Desktop**。
+
+1.  前往 [Docker 官方下載頁面](https://www.docker.com/products/docker-desktop/)，選擇對應您晶片版本（**Apple Chip** 或 Intel）下載。
+2.  安裝完成後，打開 **Docker Desktop**，等待左下角狀態變為綠色的 **"Engine Running"**。
+3.  往後每次開發前，請確認 Docker Desktop 已在背景執行（選單列會出現鯨魚圖示 🐳）。
+
+> **授權說明**：Docker Desktop 對個人開發者、小型團隊（< 250 人且年營收 < 1,000 萬美元）及教育/開源用途**完全免費**。
+
+---
+
+### 如何觀察執行狀態？
+
+| 我想看什麼 | 去哪裡看 |
+|---|---|
+| Glance 儀表板的**畫面成果** | 瀏覽器開啟 [http://localhost:8080](http://localhost:8080) |
+| 容器的**背景運行狀態**（CPU、記憶體）| 打開 **Docker Desktop App** → Containers |
+| 容器的**即時日誌 / 錯誤訊息** | Docker Desktop → 點選容器名稱 → Logs，或用下方指令 |
+
+---
+
+### 1. 啟動開發沙盒
+在終端機執行：
+```bash
+./sandbox/start-sandbox.sh
+```
+啟動後，請造訪：[http://localhost:8080](http://localhost:8080)
+
+### 2. 開發流程
+*   **修改代碼**：直接在根目錄下修改 Go 或 UI 相關代碼。
+*   **套用變更**：再次執行 `./sandbox/start-sandbox.sh`，系統會自動重新編譯並重啟容器。
+*   **修改配置**：直接編輯 `sandbox/config/glance.yml` 即可即時調整儀表板組件。
+
+### 3. 🐳 Docker 指令速查表
+
+#### 日常操作
+
+| 我想做什麼 | 指令 |
+|---|---|
+| 修改代碼後重新部署 | `./sandbox/start-sandbox.sh` |
+| 只改設定檔後快速更新 | `docker compose -f sandbox/docker-compose.sandbox.yml restart` |
+| 確認容器是否正在跑 | `docker ps` |
+| 停止沙盒服務 | `docker compose -f sandbox/docker-compose.sandbox.yml down` |
+| 查看即時日誌（Debug） | `docker compose -f sandbox/docker-compose.sandbox.yml logs -f` |
+| 只看最後 50 行日誌 | `docker compose -f sandbox/docker-compose.sandbox.yml logs --tail 50` |
+
+#### 清理資源
+
+```bash
+# 刪除停止的容器與無用的 image（釋放磁碟空間）
+docker system prune
+
+# 查看 Docker 目前佔用的磁碟空間
+docker system df
+```
+
+#### 直接操作本專案容器（容器名稱：`glance-pk369-sandbox`）
+
+```bash
+docker stop glance-pk369-sandbox
+docker start glance-pk369-sandbox
+docker logs glance-pk369-sandbox
+```
+
+---
+
+## 特點
+### 各種小組件 (Widgets)
+* RSS 訂閱源
+* Reddit 文章
+* Hacker News 文章
+* 天氣預報
+* YouTube 頻道更新
+* Twitch 頻道
+* 市場價格 (股市/加密貨幣)
+* Docker 容器狀態
+* 伺服器狀態
+* 自定義小組件
+* [以及更多小組件清單...](docs/configuration_ch.md#widgets)
+
+## 💡 核心概念 (Core Concepts)
+為了更好地客製化您的儀表板，請了解以下基本術語：
+*   **小組件 (Widget)**：網頁上呈現功能的基本單位，例如日曆、天氣、RSS 閱讀器等。
+*   **配置 (Configuration)**：指透過 `glance.yml` 檔案進行的設定，用來定義頁面佈局、主題以及要啟用哪些小組件。
+*   **擴充功能 (Extension)**：一種特殊的小組件類型，允許開發者執行自定義的腳本或程式碼，以擴充內建小組件之外的功能。
+
+### 快速與輕量
+* 低記憶體佔用
+* 極少依賴項
+* 極簡原生 JavaScript (Vanilla JS)
+* 單一執行檔 (<20mb)，提供多種 OS 與架構版本，Docker 鏡像同樣輕巧
+* 未快取的頁面通常在 ~1 秒內載入（取決於網路速度與組件數量）
+
+### 高客製化
+* 多種佈局
+* 根據需求建立多個頁面/標籤頁
+* 每個組件都有豐富的配置選項
+* 部分組件提供多種樣式
+* 支援自定義 CSS
+
+### 行動裝置優化
+專為隨身攜帶使用而設計，響應式介面完美適配手機。
 
 ![](docs/images/mobile-preview.png)
 
-### Themeable
-Easily create your own theme by tweaking a few numbers or choose from one of the [already available themes](docs/themes.md).
+### 支援主題
+透過調整幾個參數即可輕鬆建立自己的主題，或從[已有的主題](docs/themes.md)中選擇。
 
 ![](docs/images/themes-example.png)
 
 <br>
 
-## Configuration
-Configuration is done through YAML files, to learn more about how the layout works, how to add more pages and how to configure widgets, visit the [configuration documentation](docs/configuration.md#configuring-glance).
+## 📊 目前搭載功能
+目前系統預設配置了 **Home (首頁)**，包含以下核心組件：
+*   **資訊流**: RSS 訂閱、Hacker News、Reddit、YouTube、Twitch。
+*   **工具**: 日曆、天氣 (倫敦)。
+*   **數據**: 金融市場行情、GitHub 版本發布追蹤。
+
+👉 詳細配置清單與組件細節請參考：[功能網頁搭載追蹤文件](docs/active-pages-tracking.md)
+
+<br>
+
+## 配置 (Configuration)
+配置是透過 YAML 檔案完成的。要了解有關佈局、如何添加更多頁面以及如何配置組件的更多資訊，請參見[配置文檔](docs/configuration.md#configuring-glance)。
+
 <details>
-<summary><strong>Preview example configuration file</strong></summary>
+<summary><strong>預覽範例配置文件 (glance.yml)</strong></summary>
 <br>
 
 ```yaml
@@ -79,368 +169,87 @@ pages:
               - url: https://selfh.st/rss/
                 title: selfh.st
                 limit: 4
-              - url: https://ciechanow.ski/atom.xml
-              - url: https://www.joshwcomeau.com/rss.xml
-                title: Josh Comeau
-              - url: https://samwho.dev/rss.xml
-              - url: https://ishadeed.com/feed.xml
-                title: Ahmad Shadeed
-
-          - type: twitch-channels
-            channels:
-              - theprimeagen
-              - j_blow
-              - piratesoftware
-              - cohhcarnage
-              - christitustech
-              - EJ_SA
-
-      - size: full
-        widgets:
-          - type: group
-            widgets:
-              - type: hacker-news
-              - type: lobsters
-
-          - type: videos
-            channels:
-              - UCXuqSBlHAE6Xw-yeJA0Tunw # Linus Tech Tips
-              - UCR-DXc1voovS8nhAvccRZhg # Jeff Geerling
-              - UCsBjURrPoezykLs9EqgamOA # Fireship
-              - UCBJycsmduvYEL83R_U4JriQ # Marques Brownlee
-              - UCHnyfMqiRRG1u-2MsSQLbXA # Veritasium
-
-          - type: group
-            widgets:
-              - type: reddit
-                subreddit: technology
-                show-thumbnails: true
-              - type: reddit
-                subreddit: selfhosted
-                show-thumbnails: true
-
-      - size: small
-        widgets:
-          - type: weather
-            location: London, United Kingdom
-            units: metric
-            hour-format: 12h
-
-          - type: markets
-            markets:
-              - symbol: SPY
-                name: S&P 500
-              - symbol: BTC-USD
-                name: Bitcoin
-              - symbol: NVDA
-                name: NVIDIA
-              - symbol: AAPL
-                name: Apple
-              - symbol: MSFT
-                name: Microsoft
-
-          - type: releases
-            cache: 1d
-            repositories:
-              - glanceapp/glance
-              - go-gitea/gitea
-              - immich-app/immich
-              - syncthing/syncthing
 ```
 </details>
 
 <br>
 
-## Installation
+## 安裝 (Installation)
 
-Choose one of the following methods:
+請選擇以下其中一種方法：
 
 <details>
-<summary><strong>Docker compose using provided directory structure (recommended)</strong></summary>
+<summary><strong>使用 Docker Compose (推薦)</strong></summary>
 <br>
 
-Create a new directory called `glance` as well as the template files within it by running:
+建立一個名為 `glance` 的新目錄，並執行以下命令下載模板檔案：
 
 ```bash
 mkdir glance && cd glance && curl -sL https://github.com/glanceapp/docker-compose-template/archive/refs/heads/main.tar.gz | tar -xzf - --strip-components 2
 ```
 
-*[click here to view the files that will be created](https://github.com/glanceapp/docker-compose-template/tree/main/root)*
+然後根據需求修改：
+* `docker-compose.yml`：配置端口、儲存卷等
+* `config/home.yml`：配置首頁組件
+* `config/glance.yml`：配置主題或增添頁面
 
-Then, edit the following files as desired:
-* `docker-compose.yml` to configure the port, volumes and other containery things
-* `config/home.yml` to configure the widgets or layout of the home page
-* `config/glance.yml` if you want to change the theme or add more pages
-
-<details>
-<summary>Other files you may want to edit</summary>
-
-* `.env` to configure environment variables that will be available inside configuration files
-* `assets/user.css` to add custom CSS
-</details>
-
-When ready, run:
-
+當準備就緒，執行：
 ```bash
 docker compose up -d
 ```
+</details>
 
-If you encounter any issues, you can check the logs by running:
+<details>
+<summary><strong>手動二進制安裝</strong></summary>
+<br>
 
+預編譯的二進制檔案適用於 Linux、Windows 和 macOS。您可以從[最新版本頁面](https://github.com/glanceapp/glance/releases/latest)下載。
+
+執行範例：
 ```bash
-docker compose logs
-```
-
-<hr>
-</details>
-
-<details>
-<summary><strong>Docker compose manual</strong></summary>
-<br>
-
-Create a `docker-compose.yml` file with the following contents:
-
-```yaml
-services:
-  glance:
-    container_name: glance
-    image: glanceapp/glance
-    restart: unless-stopped
-    volumes:
-      - ./config:/app/config
-    ports:
-      - 8080:8080
-```
-
-Then, create a new directory called `config` and download the example starting [`glance.yml`](https://github.com/glanceapp/glance/blob/main/docs/glance.yml) file into it by running:
-
-```bash
-mkdir config && wget -O config/glance.yml https://raw.githubusercontent.com/glanceapp/glance/refs/heads/main/docs/glance.yml
-```
-
-Feel free to edit the `glance.yml` file to your liking, and when ready run:
-
-```bash
-docker compose up -d
-```
-
-If you encounter any issues, you can check the logs by running:
-
-```bash
-docker logs glance
-```
-
-<hr>
-</details>
-
-<details>
-<summary><strong>Manual binary installation</strong></summary>
-<br>
-
-Precompiled binaries are available for Linux, Windows and macOS (x86, x86_64, ARM and ARM64 architectures).
-
-### Linux
-
-Visit the [latest release page](https://github.com/glanceapp/glance/releases/latest) for available binaries. You can place the binary in `/opt/glance/` and have it start with your server via a [systemd service](https://linuxhandbook.com/create-systemd-services/). By default, when running the binary, it will look for a `glance.yml` file in the directory it's placed in. To specify a different path for the config file, use the `--config` option:
-
-```bash
-/opt/glance/glance --config /etc/glance.yml
-```
-
-To grab a starting template for the config file, run:
-
-```bash
-wget https://raw.githubusercontent.com/glanceapp/glance/refs/heads/main/docs/glance.yml
-```
-
-### Windows
-
-Download and extract the executable from the [latest release](https://github.com/glanceapp/glance/releases/latest) (most likely the file called `glance-windows-amd64.zip` if you're on a 64-bit system) and place it in a folder of your choice. Then, create a new text file called `glance.yml` in the same folder and paste the content from [here](https://raw.githubusercontent.com/glanceapp/glance/refs/heads/main/docs/glance.yml) in it. You should then be able to run the executable and access the dashboard by visiting `http://localhost:8080` in your browser.
-
-
-
-<hr>
-</details>
-
-<details>
-<summary><strong>Other</strong></summary>
-<br>
-
-Glance can also be installed through the following 3rd party channels:
-* [Proxmox VE Helper Script](https://community-scripts.github.io/ProxmoxVE/scripts?id=glance)
-* [NixOS package](https://search.nixos.org/packages?channel=unstable&show=glance)
-* [Coolify.io](https://coolify.io/docs/services/glance/)
-
-<hr>
-</details>
-
-<br>
-
-## Common issues
-<details>
-<summary><strong>Requests timing out</strong></summary>
-
-The most common cause of this is when using Pi-Hole, AdGuard Home or other ad-blocking DNS services, which by default have a fairly low rate limit. Depending on the number of widgets you have in a single page, this limit can very easily be exceeded. To fix this, increase the rate limit in the settings of your DNS service.
-
-If using Podman, in some rare cases the timeout can be caused by an unknown issue, in which case it may be resolved by adding the following to the bottom of your `docker-compose.yml` file:
-```yaml
-networks:
-  podman:
-    external: true
-```
-</details>
-
-<details>
-<summary><strong>Broken layout for markets, bookmarks or other widgets</strong></summary>
-
-This is almost always caused by the browser extension Dark Reader. To fix this, disable dark mode for the domain where Glance is hosted.
-</details>
-
-<details>
-<summary><strong>cannot unmarshal !!map into []glance.page</strong></summary>
-
-The most common cause of this is having a `pages` key in your `glance.yml` and then also having a `pages` key inside one of your included pages. To fix this, remove the `pages` key from the top of your included pages.
-
-</details>
-
-<br>
-
-## FAQ
-<details>
-<summary><strong>Does the information on the page update automatically?</strong></summary>
-No, a page refresh is required to update the information. Some things do dynamically update where it makes sense, like the clock widget and the relative time showing how long ago something happened.
-</details>
-
-<details>
-<summary><strong>How frequently do widgets update?</strong></summary>
-No requests are made periodically in the background, information is only fetched upon loading the page and then cached. The default cache lifetime is different for each widget and can be configured.
-</details>
-
-<details>
-<summary><strong>Can I create my own widgets?</strong></summary>
-
-Yes, there are multiple ways to create custom widgets:
-* `iframe` widget - allows you to embed things from other websites
-* `html` widget - allows you to insert your own static HTML
-* `extension` widget - fetch HTML from a URL
-* `custom-api` widget - fetch JSON from a URL and render it using custom HTML
-</details>
-
-<details>
-<summary><strong>Can I change the title of a widget?</strong></summary>
-
-Yes, the title of all widgets can be changed by specifying the `title` property in the widget's configuration:
-
-```yaml
-- type: rss
-  title: My custom title
-
-- type: markets
-  title: My custom title
-
-- type: videos
-  title: My custom title
-
-# and so on for all widgets...
+./glance --config ./glance.yml
 ```
 </details>
 
 <br>
 
-## Feature requests
-
-New feature suggestions are always welcome and will be considered, though please keep in mind that some of them may be out of scope for what the project is trying to achieve (or is reasonably capable of). If you have an idea for a new feature and would like to share it, you can do so [here](https://github.com/glanceapp/glance/issues/new?template=feature_request.yml).
-
-Feature requests are tagged with one of the following:
-
-* [Roadmap](https://github.com/glanceapp/glance/labels/roadmap) - will be implemented in a future release
-* [Backlog](https://github.com/glanceapp/glance/labels/backlog) - may be implemented in the future but needs further feedback or interest from the community
-* [Icebox](https://github.com/glanceapp/glance/labels/icebox) - no plans to implement as it doesn't currently align with the project's goals or capabilities, may be revised at a later date
+## 常見問題 (Common issues)
+* **請求超時**：通常是由 AdGuard 或 Pi-Hole 的頻率限制引起的。
+* **佈局損壞**：通常是由 Dark Reader 擴充功能引起的，請為該域名停用 Dark Reader。
 
 <br>
 
-## Building from source
+## 常見問答 (FAQ)
+* **頁面會自動更新嗎？** 不會，需要刷新頁面。但時鐘等部分組件會動態更新。
+* **組件更新頻率？** 資料僅在載入頁面時獲取並快取。快取時間可自定義。
+* **我可以製作自己的組件嗎？** 可以，支援 iframe、html、extension 以及 custom-api 小組件。
 
-Choose one of the following methods:
-
-<details>
-<summary><strong>Build binary with Go</strong></summary>
 <br>
 
-Requirements: [Go](https://go.dev/dl/) >= v1.23
+## 從原始碼建置 (Building from source)
 
-To build the project for your current OS and architecture, run:
-
+### 使用 Go 編譯
+需求：Go >= v1.23
 ```bash
 go build -o build/glance .
 ```
 
-To build for a specific OS and architecture, run:
-
-```bash
-GOOS=linux GOARCH=amd64 go build -o build/glance .
-```
-
-[*click here for a full list of GOOS and GOARCH combinations*](https://go.dev/doc/install/source#:~:text=$GOOS%20and%20$GOARCH)
-
-Alternatively, if you just want to run the app without creating a binary, like when you're testing out changes, you can run:
-
-```bash
-go run .
-```
-<hr>
-</details>
-
-<details>
-<summary><strong>Build project and Docker image with Docker</strong></summary>
-<br>
-
-Requirements: [Docker](https://docs.docker.com/engine/install/)
-
-To build the project and image using just Docker, run:
-
-*(replace `owner` with your name or organization)*
-
+### 使用 Docker 建置
 ```bash
 docker build -t owner/glance:latest .
 ```
 
-If you wish to push the image to a registry (by default Docker Hub), run:
+<br>
 
-```bash
-docker push owner/glance:latest
-```
-
-<hr>
-</details>
+## 貢獻指南 (Contributing guidelines)
+* 在開發新功能前，請先提交功能請求。
+* 使用 `dev` 分支作為基礎分支進行功能開發或 Bug 修復。
+* 避免引入新的依賴項。
+* 避免修改導致不兼容的配置。
+* 圖標請優先使用 [heroicons](https://heroicons.com/)。
+* **本專案不使用 `package.json`**。
 
 <br>
 
-## Contributing guidelines
-
-* Before working on a new feature it's preferable to submit a feature request first and state that you'd like to implement it yourself
-* Please don't submit PRs for feature requests that are either in the roadmap<sup>[1]</sup>, backlog<sup>[2]</sup> or icebox<sup>[3]</sup>
-* Use `dev` for the base branch if you're adding new features or fixing bugs, otherwise use `main`
-* Avoid introducing new dependencies
-* Avoid making backwards-incompatible configuration changes
-* Avoid introducing new colors or hard-coding colors, use the standard `primary`, `positive` and `negative`
-* For icons, try to use [heroicons](https://heroicons.com/) where applicable
-* Provide a screenshot of the changes if UI related where possible
-* No `package.json`
-
-<details>
-<summary><strong><sup>[1] [2] [3]</sup></strong></summary>
-
-[1] The feature likely already has work put into it that may conflict with your implementation
-
-[2] The demand, implementation or functionality for this feature is not yet clear
-
-[3] No plans to add this feature for the time being
-
-</details>
-
-<br>
-
-## Thank you
-
-To all the people who were generous enough to [sponsor](https://github.com/sponsors/glanceapp) the project and to everyone who has contributed in any way, be it PRs, submitting issues, helping others in the discussions or Discord server, creating guides and tools or just mentioning Glance on social media. Your support is greatly appreciated and helps keep the project going.
+## 感謝
+感謝所有資助、回報問題或參與開發的貢獻者！
